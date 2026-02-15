@@ -1,6 +1,8 @@
 .include "config.mk"
 
 n = autocert
+v != git describe | sed s/^v//
+d = $n-$v
 
 install:
 	install -o root -g bin -m 0755 $n ${PREFIX}/bin/$n
@@ -12,4 +14,16 @@ uninstall:
 	rm -f ${PREFIX}/bin/$n ${MANPREFIX}/man1/$n.1 ${MANPREFIX}/man5/$n.5
 	makewhatis -u ${MANPREFIX} ${MANPREFIX}/man1/$n.1 ${MANPREFIX}/man5/$n.5
 
-.PHONY: install uninstall
+clean:
+	rm -f $n-$v.tgz
+
+dist: clean
+	mkdir "$n-$v"
+	echo $v > "$n-$v"/VERSION
+	cp -a README LICENSE Makefile config.mk autocert autocert.[0-9] "$n-$v"
+	pax -w "$n-$v" | gzip > "$n-$v".tgz
+	rm -rf "$n-$v"
+
+	
+
+.PHONY: install uninstall clean dist
