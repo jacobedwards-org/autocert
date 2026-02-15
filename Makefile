@@ -15,15 +15,13 @@ uninstall:
 	makewhatis -u ${MANPREFIX} ${MANPREFIX}/man1/$n.1 ${MANPREFIX}/man5/$n.5
 
 clean:
-	rm -f $n-$v.tgz
+	rm -f $n-$v.tar.gz
 
 dist: clean
 	mkdir "$n-$v"
 	echo $v > "$n-$v"/VERSION
 	cp -a README LICENSE Makefile config.mk autocert autocert.[0-9] "$n-$v"
-	pax -w "$n-$v" | gzip > "$n-$v".tgz
+	pax -w "$n-$v" | gzip > "$n-$v".tar.gz
 	rm -rf "$n-$v"
-
-	
 
 .PHONY: install uninstall clean dist
