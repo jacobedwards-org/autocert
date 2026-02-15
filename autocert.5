@@ -1,0 +1,61 @@
+./"
+./" Copyright (c) 2026 Jacob R. Edwards <jacob@jacobedwards.org>
+./"
+./" Permission to use, copy, modify, and distribute this software for any
+./" purpose with or without fee is hereby granted, provided that the above
+./" copyright notice and this permission notice appear in all copies.
+./"
+./" THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIE
+./" WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+./" MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+./" ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+./" WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+./" ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+./" OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+./"
+.Dd February 14, 2026
+.Dt AUTOCERT 5
+.Os
+.Sh NAME
+.Nm autocert
+.Nd autocert hooks file
+.Sh DESCRIPTION
+The
+.Nm
+hooks file contains
+.Xr acme-client 1
+handles followed by an indented script to run if the certificate
+is renewed. Multiple handles for one hook can be specified on the
+same line separated by whitespace. Comments may be added by prefixing
+them with
+.Qq #
+.Pp
+The handles file is a simple list of
+.Xr acme-client 1
+handles to use if none are specified as arguments to
+.Xr autocert 1 ,
+one handle per line.
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa /etc/autocert/hooks
+Contains post-update hooks for
+.Xr autocert 1 .
+.It Pa /etc/autocert/handles
+List of default handles.
+.El
+.Sh EXAMPLES
+Here is an example
+.Pa hooks
+file:
+.Bd -offset indent -literal
+www.example.org www.example.com
+	rcctl restart httpd
+
+mail.example.org
+	rcctl restart smtpd
+.Ed
+.Sh SEE ALSO
+.Xr autocert 1 ,
+.Xr acme-client 1
+.Sh AUTHORS
+.An Jacob R. Edwards Aq Mt jacob@jacobedwards.org

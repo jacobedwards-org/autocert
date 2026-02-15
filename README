@@ -1,0 +1,13 @@
+Autocert
+========
+
+Autocert is a wrapper around acme-client to provide post-update
+hooks. Please see the included manuals for further information.
+
+Installation
+------------
+
+To install autocert, edit config.mk and run make install (as root
+if necessary):
+
+	$ make install
